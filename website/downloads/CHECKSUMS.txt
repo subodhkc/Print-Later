@@ -1,0 +1,31 @@
+# Print Later v1.0.0 - File Checksums
+# Generated: 2024-11-30
+# Verify these hashes to ensure file integrity
+
+## SHA256 Checksums
+
+Print-Later-Setup-1.0.0.exe:
+A926DB0CDA945E9683F819E86762A78D03B1D6F8D5AD741D4768A81577269EDA
+
+## How to Verify (Windows PowerShell)
+
+Run this command in PowerShell:
+```
+Get-FileHash "Print-Later-Setup-1.0.0.exe" -Algorithm SHA256
+```
+
+The hash should match exactly. If it doesn't, the file may have been tampered with.
+
+## Security Notes
+
+- This installer is NOT code-signed (self-signed for personal distribution)
+- Windows SmartScreen may show a warning - click "More info" then "Run anyway"
+- Source code is available at: https://github.com/subodhkc/Print-Later
+- No data is collected or transmitted to any server
+- All functionality is 100% local
+
+## Contact
+
+Developer: Subodh KC
+Website: https://subodhkc.com
+GitHub: https://github.com/subodhkc/Print-Later
