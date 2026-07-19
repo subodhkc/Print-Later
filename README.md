@@ -1,9 +1,17 @@
 # Print Later
 
-**Save web pages now, print them later** — A free, open-source desktop app for Windows.
+**Save web pages now, print them later** â€” A free, open-source desktop app for Windows.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.txt)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://github.com/subodhkc/Print-Later/releases)
+
+---
+
+## Links
+
+- **Product Page:** [subodhkc.com/products/print-later](https://subodhkc.com/products/print-later)
+- **Download:** [GitHub Releases](https://github.com/subodhkc/Print-Later/releases)
+- **Author:** [Subodh KC](https://subodhkc.com)
 
 ---
 
@@ -29,7 +37,7 @@ Print Later is a lightweight Windows desktop application that lets you save web 
 | **PDF Support** | Import and merge PDF files into print packets |
 | **Packet Builder** | Combine multiple documents into a single print job |
 | **System Tray** | Runs quietly in the background |
-| **100% Local** | All data stored on your computer — no cloud, no tracking |
+| **100% Local** | All data stored on your computer â€” no cloud, no tracking |
 
 ---
 
@@ -77,11 +85,11 @@ The browser extension lets you save any web page with one click.
 
 Print Later is designed with your privacy in mind:
 
-- **100% Local** — All data stays on your computer
-- **No Telemetry** — Zero tracking or analytics
-- **No Account Required** — Works completely offline
-- **Open Source** — Full source code available for audit
-- **No Admin Rights** — Installs in user space only
+- **100% Local** â€” All data stays on your computer
+- **No Telemetry** â€” Zero tracking or analytics
+- **No Account Required** â€” Works completely offline
+- **Open Source** â€” Full source code available for audit
+- **No Admin Rights** â€” Installs in user space only
 
 See [SECURITY.md](SECURITY.md) for the full security policy.
 
@@ -89,7 +97,7 @@ See [SECURITY.md](SECURITY.md) for the full security policy.
 
 ## Contributing
 
-This is an open-source project and contributions are welcome! Whether you want to fix bugs, add features, improve documentation, or suggest ideas — your help is appreciated.
+This is an open-source project and contributions are welcome! Whether you want to fix bugs, add features, improve documentation, or suggest ideas â€” your help is appreciated.
 
 ### How to Contribute
 
@@ -108,20 +116,11 @@ This is an open-source project and contributions are welcome! Whether you want t
 - Windows 10/11
 
 ```bash
-# Clone the repository
 git clone https://github.com/subodhkc/Print-Later.git
 cd Print-Later
-
-# Install dependencies
 npm install
-
-# Run in development mode
 npm run dev
-
-# Build for production
 npm run build
-
-# Create Windows installer
 npm run package
 ```
 
