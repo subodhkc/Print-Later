@@ -12,8 +12,113 @@ const store = new Store();
 let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let printQueue: PrintQueue;
+let folderWatcher: fs.FSWatcher | null = null;
+const pendingImports: Map<string, NodeJS.Timeout> = new Map();
 
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
+
+// ============ Folder Watcher ============
+
+function importPdfFromPath(filePath: string): Promise<void> {
+  return new Promise(async (resolve) => {
+    try {
+      const fileName = path.basename(filePath, '.pdf');
+      const buffer = fs.readFileSync(filePath);
+      const { path: savedPath, pageCount } = await pdfService.savePdf(buffer);
+
+      printQueue.addItem({
+        title: fileName,
+        url: `file://${filePath}`,
+        content: '',
+        copies: 1,
+        color: true,
+        duplex: false,
+        tags: ['auto-imported'],
+        pdfPath: savedPath,
+        pageCount,
+        fileType: 'pdf',
+      });
+
+      // Notify the renderer that a file was auto-imported
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('auto-imported', { fileName, filePath });
+      }
+
+      console.log(`[Print Later] Auto-imported PDF: ${fileName}`);
+    } catch (error) {
+      console.error('[Print Later] Error auto-importing PDF:', error);
+    }
+    resolve();
+  });
+}
+
+function startFolderWatcher(watchPath: string) {
+  // Stop any existing watcher
+  stopFolderWatcher();
+
+  if (!watchPath || !fs.existsSync(watchPath)) {
+    console.log(`[Print Later] Watch folder does not exist: ${watchPath}`);
+    return;
+  }
+
+  try {
+    folderWatcher = fs.watch(watchPath, { recursive: false }, (eventType, filename) => {
+      if (!filename || !filename.toLowerCase().endsWith('.pdf')) return;
+
+      const filePath = path.join(watchPath, filename);
+
+      // Debounce: wait 2 seconds after the last event before importing
+      // This handles the case where "Microsoft Print to PDF" fires multiple
+      // events while writing the file
+      const existing = pendingImports.get(filePath);
+      if (existing) {
+        clearTimeout(existing);
+      }
+
+      const timer = setTimeout(async () => {
+        pendingImports.delete(filePath);
+
+        // Verify the file still exists (could have been a rename event)
+        if (!fs.existsSync(filePath)) return;
+
+        // Check if the file is fully written by trying to read it
+        try {
+          const buffer = fs.readFileSync(filePath);
+          if (buffer.length === 0) return;
+
+          await importPdfFromPath(filePath);
+        } catch {
+          // File might still be locked by the PDF writer, retry once after 1 second
+          setTimeout(async () => {
+            try {
+              if (fs.existsSync(filePath)) {
+                await importPdfFromPath(filePath);
+              }
+            } catch (retryError) {
+              console.error('[Print Later] Retry failed for auto-import:', retryError);
+            }
+          }, 1000);
+        }
+      }, 2000);
+
+      pendingImports.set(filePath, timer);
+    });
+
+    console.log(`[Print Later] Folder watcher started on: ${watchPath}`);
+  } catch (error) {
+    console.error('[Print Later] Failed to start folder watcher:', error);
+  }
+}
+
+function stopFolderWatcher() {
+  if (folderWatcher) {
+    folderWatcher.close();
+    folderWatcher = null;
+  }
+  // Clear all pending imports
+  pendingImports.forEach((timer) => clearTimeout(timer));
+  pendingImports.clear();
+}
 
 function createWindow() {
   mainWindow = new BrowserWindow({
@@ -164,14 +269,30 @@ function setupIpcHandlers() {
       printCopies: store.get('printCopies', 1),
       printColor: store.get('printColor', true),
       printDuplex: store.get('printDuplex', false),
+      defaultSaveLocation: store.get('defaultSaveLocation', ''),
+      autoImport: store.get('autoImport', true),
     };
   });
 
   // Save settings
   ipcMain.handle('save-settings', async (_, settings) => {
+    const oldSaveLocation = store.get('defaultSaveLocation', '') as string;
+    const oldAutoImport = store.get('autoImport', true) as boolean;
+
     Object.entries(settings).forEach(([key, value]) => {
       store.set(key, value);
     });
+
+    // Restart folder watcher if save location or auto-import setting changed
+    const newSaveLocation = (settings.defaultSaveLocation ?? oldSaveLocation) as string;
+    const newAutoImport = (settings.autoImport ?? oldAutoImport) as boolean;
+
+    if (newAutoImport && newSaveLocation) {
+      startFolderWatcher(newSaveLocation);
+    } else {
+      stopFolderWatcher();
+    }
+
     return true;
   });
 
@@ -337,19 +458,26 @@ function setupIpcHandlers() {
 app.whenReady().then(async () => {
   // Initialize database
   initDatabase();
-  
+
   // Initialize print queue
   printQueue = new PrintQueue();
-  
+
   // Start API server for browser extension communication
   startApiServer(printQueue);
-  
+
   // Setup IPC handlers
   setupIpcHandlers();
-  
+
   // Create window and tray
   createWindow();
   createTray();
+
+  // Start folder watcher if auto-import is enabled and a save location is set
+  const autoImport = store.get('autoImport', true) as boolean;
+  const saveLocation = store.get('defaultSaveLocation', '') as string;
+  if (autoImport && saveLocation) {
+    startFolderWatcher(saveLocation);
+  }
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
@@ -365,5 +493,6 @@ app.on('window-all-closed', () => {
 });
 
 app.on('before-quit', () => {
+  stopFolderWatcher();
   stopApiServer();
 });

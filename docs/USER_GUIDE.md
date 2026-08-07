@@ -46,12 +46,38 @@ The main window has four sections:
 
 ## Saving Pages
 
-### From Your Browser
+There are two ways to save pages to your print queue.
+
+### Method 1: Browser Extension (One-Click)
 
 1. Navigate to any web page you want to save
 2. Click the **Print Later** extension icon in your toolbar
-3. Click **"Save Page"**
-4. You'll see a confirmation message
+3. Click **"Save to Print Queue"**
+4. You will see a confirmation message
+
+You can also right-click any page and select **"Save to Print Later"** from the context menu.
+
+### Method 2: Ctrl+P with Auto-Import (Any Browser)
+
+This method works with any browser, including Firefox and others that do not support extensions.
+
+1. Go to **Settings** in Print Later and set your **PDF Save Location**
+2. Enable **Auto-Import PDFs**
+3. Press **Ctrl+P** in your browser
+4. Select **"Microsoft Print to PDF"** as the printer
+5. Save the PDF file to the folder you set in step 1
+6. Print Later automatically detects and imports the PDF into your queue
+
+No manual import needed. The PDF appears in your queue within seconds.
+
+### Importing Existing PDFs
+
+You can also manually import PDF files from your computer:
+
+1. Open Print Later and go to the **Print Queue** section
+2. Click the **Import PDF** button
+3. Select one or more PDF files from your computer
+4. The files will be added to your queue
 
 ### What Gets Saved
 
@@ -173,6 +199,15 @@ For each document, you can:
 | **Minimize to Tray** | Hide to tray when closing window |
 | **Start with Windows** | Launch automatically on startup |
 | **Default Printer** | Printer to use by default |
+
+### Storage & PDF Auto-Import
+
+| Setting | Description |
+|---------|-------------|
+| **PDF Save Location** | Folder to watch for new PDFs (used with Ctrl+P workflow) |
+| **Auto-Import PDFs** | Automatically import PDFs saved to the folder above |
+
+When Auto-Import is enabled, Print Later watches your designated folder. When you press Ctrl+P in any browser, select "Microsoft Print to PDF", and save a file to that folder, it will automatically appear in your print queue.
 
 ### Print Defaults
 

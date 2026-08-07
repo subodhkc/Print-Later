@@ -10,6 +10,7 @@ interface SettingsData {
   printColor: boolean;
   printDuplex: boolean;
   defaultSaveLocation: string;
+  autoImport: boolean;
 }
 
 interface PrinterInfo {
@@ -26,7 +27,8 @@ export function Settings() {
     printCopies: 1,
     printColor: true,
     printDuplex: false,
-    defaultSaveLocation: 'C:\\Users\\Documents\\Print Later',
+    defaultSaveLocation: '',
+    autoImport: true,
   });
   const [printers, setPrinters] = useState<PrinterInfo[]>([]);
   const [loading, setLoading] = useState(true);
@@ -146,8 +148,8 @@ export function Settings() {
             <FolderOpen className="w-5 h-5 text-amber-600" />
           </div>
           <div>
-            <h2 className="font-semibold text-gray-900">Storage & PDF Location</h2>
-            <p className="text-sm text-gray-500">Where your PDFs are saved</p>
+            <h2 className="font-semibold text-gray-900">Storage & PDF Auto-Import</h2>
+            <p className="text-sm text-gray-500">Watch a folder for new PDFs and import them automatically</p>
           </div>
         </div>
 
@@ -180,19 +182,27 @@ export function Settings() {
               </button>
             </div>
             <p className="text-xs text-gray-500 mt-2">
-              This is where you should save PDFs when using "Microsoft Print to PDF"
+              Save your PDFs here when using Ctrl+P with "Microsoft Print to PDF". Print Later will watch this folder and auto-import any new PDFs.
             </p>
           </div>
+
+          <ToggleSetting
+            label="Auto-Import PDFs"
+            description="Automatically import PDFs saved to the folder above"
+            checked={settings.autoImport}
+            onChange={(checked) => updateSetting('autoImport', checked)}
+          />
 
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <h4 className="font-medium text-blue-900 mb-2 flex items-center gap-2">
               <Info className="w-4 h-4" />
-              How to set this in Windows
+              How the Ctrl+P workflow works
             </h4>
             <ol className="text-sm text-blue-800 space-y-1 list-decimal list-inside">
-              <li>When you print a page, select "Microsoft Print to PDF"</li>
-              <li>In the Save dialog, navigate to the folder above</li>
-              <li>Windows will remember this location for future saves</li>
+              <li>Press Ctrl+P in any browser and select "Microsoft Print to PDF"</li>
+              <li>Save the PDF file to the folder above</li>
+              <li>Print Later automatically detects and imports it into your queue</li>
+              <li>No manual import needed - it appears in your queue within seconds</li>
             </ol>
             <button
               onClick={() => window.electronAPI?.openExternal('ms-settings:printers')}

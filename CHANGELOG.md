@@ -52,6 +52,17 @@ First public release of Print Later.
 
 ## [Unreleased]
 
+### Added
+
+- **PDF Auto-Import (Folder Watcher)**: Print Later now watches your designated PDF save location and automatically imports any new PDF files. This enables a seamless Ctrl+P workflow: press Ctrl+P in any browser, select "Microsoft Print to PDF", save to your watched folder, and the PDF appears in your queue automatically.
+- **Auto-Import toggle** in Settings to enable/disable folder watching
+- **defaultSaveLocation** is now properly returned by the get-settings handler (was missing before)
+
+### Fixed
+
+- Fixed `defaultSaveLocation` not being returned by the `get-settings` IPC handler (the Settings UI was using it but the backend was not providing it)
+- Fixed mojibake encoding issues in README.md
+
 ### Planned Features
 
 - [ ] Dark mode support

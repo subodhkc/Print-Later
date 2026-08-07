@@ -1,6 +1,6 @@
 # Print Later
 
-**Save web pages now, print them later** â€” A free, open-source desktop app for Windows.
+**Save web pages now, print them later** - A free, open-source desktop app for Windows.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.txt)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](https://github.com/subodhkc/Print-Later/releases)
@@ -17,7 +17,7 @@
 
 ## What is Print Later?
 
-Print Later is a lightweight Windows desktop application that lets you save web pages from your browser and print them whenever you're ready.
+Print Later is a lightweight Windows desktop application that lets you save web pages from your browser and print them whenever you are ready. It works with a browser extension for one-click saving, or with any browser using Ctrl+P and "Microsoft Print to PDF".
 
 **Use cases:**
 
@@ -25,6 +25,7 @@ Print Later is a lightweight Windows desktop application that lets you save web 
 - Saving receipts and confirmations for later
 - Building a reading queue for offline printing
 - Batch printing multiple documents at once
+- Combining web pages and PDFs into a single print job
 
 ---
 
@@ -32,12 +33,14 @@ Print Later is a lightweight Windows desktop application that lets you save web 
 
 | Feature | Description |
 |---------|-------------|
-| **One-Click Save** | Browser extension for Chrome/Edge to save pages instantly |
-| **Print Queue** | Organize, preview, and manage saved documents |
-| **PDF Support** | Import and merge PDF files into print packets |
-| **Packet Builder** | Combine multiple documents into a single print job |
+| **Two Ways to Save** | Browser extension for one-click saving, or Ctrl+P with auto-import from a watched folder |
+| **Print Queue** | Organize, preview, and manage saved documents with search, sort, and tags |
+| **PDF Auto-Import** | Watch a folder for new PDFs and import them automatically into your queue |
+| **PDF Support** | Import existing PDF files from your computer |
+| **Packet Builder** | Combine multiple documents into a single print job with page selection |
+| **Print to Paper or PDF** | Send to any printer or save as PDF. Choose color/B&W, duplex, and copies |
 | **System Tray** | Runs quietly in the background |
-| **100% Local** | All data stored on your computer â€” no cloud, no tracking |
+| **100% Local** | All data stored on your computer - no cloud, no tracking |
 
 ---
 
@@ -63,7 +66,9 @@ Print Later is a lightweight Windows desktop application that lets you save web 
 
 ---
 
-## Browser Extension
+## Two Ways to Save Pages
+
+### Method 1: Browser Extension (One-Click)
 
 The browser extension lets you save any web page with one click.
 
@@ -79,17 +84,33 @@ The browser extension lets you save any web page with one click.
 3. Click "Load unpacked"
 4. Select the `extension` folder from the installation directory
 
+Once installed, click the Print Later icon in your toolbar and hit "Save to Print Queue". You can also right-click any page and select "Save to Print Later".
+
+### Method 2: Ctrl+P with Auto-Import (Any Browser)
+
+Works with any browser including Firefox, Safari, or any other browser that supports printing.
+
+1. Open Print Later and go to Settings
+2. Set your "PDF Save Location" (e.g., `Documents\Print Later`)
+3. Enable "Auto-Import PDFs"
+4. Press Ctrl+P in any browser
+5. Select "Microsoft Print to PDF" as the printer
+6. Save the PDF file to the folder you set in step 2
+7. Print Later automatically detects and imports the PDF into your queue
+
+No manual import needed. The PDF appears in your queue within seconds.
+
 ---
 
 ## Privacy and Security
 
 Print Later is designed with your privacy in mind:
 
-- **100% Local** â€” All data stays on your computer
-- **No Telemetry** â€” Zero tracking or analytics
-- **No Account Required** â€” Works completely offline
-- **Open Source** â€” Full source code available for audit
-- **No Admin Rights** â€” Installs in user space only
+- **100% Local** - All data stays on your computer
+- **No Telemetry** - Zero tracking or analytics
+- **No Account Required** - Works completely offline
+- **Open Source** - Full source code available for audit
+- **No Admin Rights** - Installs in user space only
 
 See [SECURITY.md](SECURITY.md) for the full security policy.
 
@@ -97,7 +118,7 @@ See [SECURITY.md](SECURITY.md) for the full security policy.
 
 ## Contributing
 
-This is an open-source project and contributions are welcome! Whether you want to fix bugs, add features, improve documentation, or suggest ideas â€” your help is appreciated.
+This is an open-source project and contributions are welcome! Whether you want to fix bugs, add features, improve documentation, or suggest ideas - your help is appreciated.
 
 ### How to Contribute
 

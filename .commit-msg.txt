@@ -1,0 +1,42 @@
+feat: add PDF auto-import folder watcher and fix settings bug
+
+New Feature: PDF Auto-Import (Folder Watcher)
+- Print Later now watches your designated PDF save location and
+  automatically imports any new PDF files
+- Enables a seamless Ctrl+P workflow: press Ctrl+P in any browser,
+  select "Microsoft Print to PDF", save to your watched folder, and
+  the PDF appears in your queue automatically within seconds
+- Uses fs.watch with 2-second debounce to handle files still being written
+- Auto-imported items are tagged with "auto-imported" tag
+- Renderer is notified via IPC when a file is auto-imported
+
+Bug Fix: defaultSaveLocation not returned by get-settings
+- The Settings UI was using defaultSaveLocation but the get-settings
+  IPC handler in main.ts was not returning it
+- The Settings interface in preload.ts was also missing this field
+- Both are now fixed
+
+Changes:
+- main.ts: Added folder watcher (startFolderWatcher/stopFolderWatcher),
+  added defaultSaveLocation and autoImport to get-settings handler,
+  restart watcher when settings change, stop watcher on app quit
+- preload.ts: Added defaultSaveLocation and autoImport to Settings
+  interface, added onAutoImported callback for renderer notifications
+- Settings.tsx: Added autoImport toggle, updated wording to explain
+  the Ctrl+P auto-import workflow, renamed section to "Storage & PDF
+  Auto-Import"
+- Dashboard.tsx: Updated banner to say "PDF Auto-Import is Watching"
+  instead of "Recommended Save Location", only shows when savePath is set
+- PrintQueue.tsx: Same banner update as Dashboard
+- HelpAbout.tsx: Updated claim from "Watches your designated folder
+  for PDF files" to "Watches your designated folder and auto-imports
+  new PDFs" (now actually true)
+- README.md: Fixed mojibake encoding issues, added "Two Ways to Save
+  Pages" section documenting both browser extension and Ctrl+P workflows
+- USER_GUIDE.md: Added Method 2 (Ctrl+P with Auto-Import) and manual
+  PDF import instructions, added Storage & PDF Auto-Import settings table
+- CHANGELOG.md: Documented the new feature and bug fix
+
+Generated with [Devin](https://devin.ai)
+
+Co-Authored-By: Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>

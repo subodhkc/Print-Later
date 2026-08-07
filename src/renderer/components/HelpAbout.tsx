@@ -368,7 +368,7 @@ export function HelpAbout() {
               {[
                 'Stores all data locally on your computer',
                 'Runs a local server for browser extension communication',
-                'Watches your designated folder for PDF files',
+                'Watches your designated folder and auto-imports new PDFs',
                 'Provides a visible system tray icon with exit option',
                 'Uses standard Windows printing APIs',
               ].map((item, index) => (

@@ -48,6 +48,8 @@ export interface Settings {
   printCopies: number;
   printColor: boolean;
   printDuplex: boolean;
+  defaultSaveLocation: string;
+  autoImport: boolean;
 }
 
 export interface PrinterInfo {
@@ -90,6 +92,14 @@ const electronAPI = {
     ipcRenderer.on('navigate', (_, route) => callback(route));
     return () => {
       ipcRenderer.removeAllListeners('navigate');
+    };
+  },
+
+  // Auto-import notification (when a PDF is auto-imported from the watched folder)
+  onAutoImported: (callback: (data: { fileName: string; filePath: string }) => void) => {
+    ipcRenderer.on('auto-imported', (_, data) => callback(data));
+    return () => {
+      ipcRenderer.removeAllListeners('auto-imported');
     };
   },
 

@@ -76,16 +76,16 @@ export function Dashboard({ onNavigate }: DashboardProps) {
   return (
     <div className="p-8">
       {/* Save Path Banner */}
-      {showSavePathBanner && (
+      {showSavePathBanner && savePath && (
         <div className="mb-6 bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
               <FolderOpen className="w-5 h-5 text-blue-600" />
             </div>
             <div>
-              <p className="font-medium text-blue-900">Recommended Save Location</p>
+              <p className="font-medium text-blue-900">PDF Auto-Import is Watching</p>
               <p className="text-sm text-blue-700">
-                When printing to PDF, save files to: <code className="bg-blue-100 px-2 py-0.5 rounded text-xs">{savePath}</code>
+                Save PDFs to: <code className="bg-blue-100 px-2 py-0.5 rounded text-xs">{savePath}</code> and they will appear here automatically.
               </p>
             </div>
           </div>
