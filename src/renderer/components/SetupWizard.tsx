@@ -279,7 +279,7 @@ function SaveLocationStep({ onOpenSettings }: { onOpenSettings: (setting: string
     <div>
       <h2 className="text-lg font-bold text-gray-900 mb-1">Configure Save Location</h2>
       <p className="text-gray-600 mb-3 text-sm">
-        Set where PDFs are saved when printing.
+        Set where PDFs are saved when printing. Print Later will watch this folder and auto-import any new PDFs into your queue.
       </p>
 
       <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-3">
@@ -290,23 +290,29 @@ function SaveLocationStep({ onOpenSettings }: { onOpenSettings: (setting: string
         <ol className="space-y-1.5 text-xs text-green-800">
           <li className="flex items-center gap-2">
             <span className="w-5 h-5 bg-green-200 rounded-full flex items-center justify-center flex-shrink-0 text-green-700 font-medium text-xs">1</span>
-            <span>Navigate to your preferred folder in Save dialog</span>
+            <span>Create a <strong>"Print Later"</strong> folder in your Documents</span>
           </li>
           <li className="flex items-center gap-2">
             <span className="w-5 h-5 bg-green-200 rounded-full flex items-center justify-center flex-shrink-0 text-green-700 font-medium text-xs">2</span>
-            <span>Windows will remember this location</span>
+            <span>When you press Ctrl+P, save PDFs to this folder</span>
           </li>
           <li className="flex items-center gap-2">
             <span className="w-5 h-5 bg-green-200 rounded-full flex items-center justify-center flex-shrink-0 text-green-700 font-medium text-xs">3</span>
-            <span>Create a <strong>"Print Later"</strong> folder</span>
+            <span>Print Later auto-imports them into your queue</span>
           </li>
         </ol>
       </div>
 
       <div className="bg-gray-50 rounded-lg p-3 mb-3">
         <div className="font-mono text-xs bg-white p-2 rounded border border-gray-200">
-          <div className="text-gray-600">📁 Documents / 📁 Print Later / 📄 files.pdf</div>
+          <div className="text-gray-600">Documents / Print Later / files.pdf</div>
         </div>
+      </div>
+
+      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-3">
+        <p className="text-xs text-blue-800">
+          <strong>Tip:</strong> You can change this folder later in Settings. The auto-import feature works with any browser, not just Chrome or Edge.
+        </p>
       </div>
 
       <button

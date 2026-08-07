@@ -58,8 +58,10 @@ On first launch, the Setup Wizard will guide you through configuration:
 ### Step 3.2: Choose Save Location
 
 1. Create a folder for your PDFs (e.g., `Documents\Print Later`)
-2. When printing to PDF, Windows will remember this location
-3. Click **Next**
+2. When you press Ctrl+P and select "Microsoft Print to PDF", save files to this folder
+3. Print Later will watch this folder and auto-import any new PDFs into your queue automatically
+4. You can change this folder later in Settings under "Storage & PDF Auto-Import"
+5. Click **Next**
 
 ### Step 3.3: Install Browser Extension
 
